@@ -4,6 +4,7 @@ import LeftNavigation from "./LeftNavigation";
 import CreateRecipeDialog from "./CreateRecipeDialog";
 import { useNavigate } from "react-router-dom";
 import { getRecipes } from "./api/recipes";
+import { getFormattedTime } from './helpers/recipesHelper';
 import cookTimeIcon from "./img/cook_time.png";
 import "./css/RecipesList.css";
 
@@ -94,23 +95,7 @@ export default function RecipesList() {
 
           <ul className="recipes-grid">
             {recipes.map((recipe) => {
-              const cookTime = Number(recipe.cook_time);
-
-              const formattedCookTime =
-                recipe.cook_time != null &&
-                recipe.cook_time !== "" &&
-                Number.isFinite(cookTime) &&
-                cookTime >= 0
-                  ? cookTime > 0
-                    ? `${Math.floor(cookTime / 60) > 0
-                        ? `${Math.floor(cookTime / 60)}h `
-                        : ""}${cookTime % 60 > 0
-                        ? `${cookTime % 60} min`
-                        : cookTime >= 60
-                          ? ""
-                          : `${cookTime} min`}`.trim()
-                    : "0 min"
-                  : "N/A";
+              const formattedCookTime = getFormattedTime(recipe.cook_time);
 
               return (
                 <li
@@ -130,14 +115,18 @@ export default function RecipesList() {
 
                   <h2>{recipe.name}</h2>
 
-                  <p className="recipe-cook-time">
+                    <div className="recipe-cook-time">
                     <img
-                      src={cookTimeIcon}
-                      alt=""
-                      className="icon"
+                        src={cookTimeIcon}
+                        alt=""
+                        className="icon"
                     />
-                    <span>{formattedCookTime}</span>
-                  </p>
+                    <span>
+                        {formattedCookTime === "N/A"
+                        ? "Time not specified"
+                        : formattedCookTime}
+                    </span>
+                    </div>
                 </li>
               );
             })}

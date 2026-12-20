@@ -23,7 +23,7 @@
     }
 
     a.active {
-        background-color: #2986DE; /* change this to your highlight color */
+        background-color: pink;/* change this to your highlight color */
         color: white;
     }
 

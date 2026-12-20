@@ -6,3 +6,29 @@
 .recipe-instructions {
   white-space: pre-line;
 }
+
+.recipe-card .recipe-cook-time {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background-color: pink;
+  color: #66685f;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.recipe-card .recipe-cook-time .icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
