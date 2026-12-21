@@ -8,6 +8,7 @@ export async function getRecipes(categoryId, recipeId) {
         instructions,
         cook_time,
         image_url,
+        temperature,
         recipe_ingredients (
           ingredient_name
         )
@@ -43,7 +44,8 @@ export async function insertRecipe(form, imageUrl) {
     category_id: form.category_id,
     cook_time: form.cook_time,
     instructions: form.instructions,
-    image_url: imageUrl
+    image_url: imageUrl,
+    temperature: form.temperature
   }).select().single();
 }
 

@@ -8,6 +8,7 @@ export default function CreateRecipeDialog({ isOpen, onClose, onRecipeCreated })
     name: "",
     category_id: "",
     cook_time: "",
+    temperature: "",
     instructions: "",
     image: null,
     ingredients: []
@@ -87,7 +88,7 @@ export default function CreateRecipeDialog({ isOpen, onClose, onRecipeCreated })
         }
       }
 
-      setForm({ name: "", category_id: "", cook_time: "", instructions: "", image: null });
+      setForm({ name: "", category_id: "", cook_time: "",temperature: "", instructions: "", image: null });
       onClose();
     } catch (err) {
       alert(err.message);
@@ -141,6 +142,16 @@ export default function CreateRecipeDialog({ isOpen, onClose, onRecipeCreated })
             type="number"
             name="cook_time"
             value={form.cook_time}
+            onChange={handleChange}
+            required
+            style={{ width: "100%", marginBottom: 10 }}
+          />
+
+          <label>Temperature: </label>
+          <input
+            type="number"
+            name="temperature"
+            value={form.temperature}
             onChange={handleChange}
             required
             style={{ width: "100%", marginBottom: 10 }}

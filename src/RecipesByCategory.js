@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Header from './Header';
 import LeftNavigation from './LeftNavigation';
-import { useParams, Link } from "react-router-dom";
+import { useNavigate, useParams, Link } from "react-router-dom";
 import { getRecipes, getCategoryId } from './api/recipes';
 import { getFormattedTime } from './helpers/recipesHelper';
 import './css/RecipesList.css';
@@ -14,6 +14,7 @@ export default function RecipesByCategory() {
   const [randomRecipe, setRandomRecipe] = useState(null);
   const [sortBy, setSortBy] = useState("name");
   const [sortOrder, setSortOrder] = useState("asc");
+  const navigate = useNavigate();
 
   const fetchRecipes = async () => {
     setLoading(true);
@@ -129,28 +130,29 @@ export default function RecipesByCategory() {
                   {sortedRecipes.map((recipe) => {
                       const formattedCookTime = getFormattedTime(recipe.cook_time);
                       return (
-                        <li key={recipe.id} className="recipe-card">
-                          {recipe.image_url && (
-                            <img
-                              src={recipe.image_url}
-                              alt={recipe.name}
-                              className="recipe-card-image"
-                            />
-                          )}
-                            <h2>{recipe.name}</h2>
-                            
-                            <div className="recipe-cook-time">
-                            <img
-                                src={cookTimeIcon}
-                                alt=""
-                                className="icon"
-                            />
-                            <span>
-                                {formattedCookTime === "N/A"
-                                ? "Time not specified"
-                                : formattedCookTime}
-                            </span>
-                            </div>
+                        <li key={recipe.id} className="recipe-card" 
+                          onClick={() => navigate(`/recipes/${recipe.id}`)}>
+                            {recipe.image_url && (
+                              <img
+                                src={recipe.image_url}
+                                alt={recipe.name}
+                                className="recipe-card-image"
+                              />
+                            )}
+                              <h2>{recipe.name}</h2>
+                              
+                              <div className="recipe-cook-time">
+                              <img
+                                  src={cookTimeIcon}
+                                  alt=""
+                                  className="icon"
+                              />
+                              <span>
+                                  {formattedCookTime === "N/A"
+                                  ? "Time not specified"
+                                  : formattedCookTime}
+                              </span>
+                              </div>
                         </li>
                     );
                   })}
